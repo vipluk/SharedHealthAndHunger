@@ -13,7 +13,7 @@ import org.bukkit.util.Vector;
 import java.util.Objects;
 
 /**
- * Główna klasa pluginu SharedHealthAndHunger v1.4.
+ * Główna klasa pluginu SharedHealthAndHunger v1.5.
  * Zunifikowana architektura o wysokiej wydajności, w 100% kompatybilna z
  * WorldReset, Geyser Crossplay oraz wersjami Minecraft 1.21 - 26.2.
  */
@@ -61,7 +61,7 @@ public class Main extends JavaPlugin {
         int bStatsPluginId = 33872;
         new org.bstats.bukkit.Metrics(this, bStatsPluginId);
 
-        getLogger().info("SharedHealthAndHunger v1.4 enabled (Unified Architecture, WorldReset & Geyser ready).");
+        getLogger().info("SharedHealthAndHunger v1.5 enabled (Unified Architecture, WorldReset & Geyser ready).");
     }
 
     @Override

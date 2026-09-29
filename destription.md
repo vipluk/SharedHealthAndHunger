@@ -52,7 +52,7 @@ Main command: `/sharedhealth` or `/sh`
 
 ### 🚀 Installation
 
-1. Download the `.jar` file (`SharedHealthAndHunger-1.4.jar`).
+1. Download the `.jar` file (`SharedHealthAndHunger-1.5.jar`).
 2. Place it in the `/plugins/` folder of your server (Spigot/Paper/Purpur **1.21 - 26.2**).
 3. Restart the server.
 4. Done! The `config.yml` and language files will generate automatically.

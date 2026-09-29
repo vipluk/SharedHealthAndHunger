@@ -4,13 +4,13 @@ If you want to report a bug or suggest a new plugin, join my [Discord server](ht
 
 Also check my other plugin **[WorldReset](https://modrinth.com/plugin/worldreset)**
 
-# ❤️ SharedHealthAndHunger v1.4
+# ❤️ SharedHealthAndHunger v1.5
 
 **Take on the challenge with your friends! Can you survive while sharing a single life bar?**
 
 SharedHealthAndHunger is a plugin designed for “Shared Life” challenge. The main concept is simple: all players on the server share health, hunger, and potion effects. If one player takes damage, everyone feels it!
 
-### ✨ Key Features in v1.4
+### ✨ Key Features in v1.5
 
 * **❤️ Shared Health:** When one player takes damage, everyone loses HP. Every hit and tick of damage is synchronized with zero dropped hits.
 * **🍗 Shared Hunger & Saturation:** Sprinting and eating affect the entire team's hunger and saturation bar.
@@ -66,7 +66,7 @@ Main command: `/sharedhealth` or `/sh`
 
 ### 🚀 Installation
 
-1. Download the `.jar` file (`SharedHealthAndHunger-1.4.0.jar`).
+1. Download the `.jar` file (`SharedHealthAndHunger-1.5.jar`).
 2. Place it in the `/plugins/` folder of your server (Spigot/Paper/Purpur **1.21+ to 26.2**).
 3. Restart the server.
 4. Done! The configuration and language files will generate automatically.

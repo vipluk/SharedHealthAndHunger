@@ -2,6 +2,7 @@ package org.example.sharedhealthandhunger;
 
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -44,6 +45,7 @@ public class SharedGameListener implements Listener {
 
     private final Map<EntityDamageEvent.DamageCause, Long> lastPeriodicDamageMillis = new ConcurrentHashMap<>();
     private final Map<EntityRegainHealthEvent.RegainReason, Long> lastPeriodicRegenMillis = new ConcurrentHashMap<>();
+    private final Map<UUID, Location> pendingSpectatorDeathLocations = new ConcurrentHashMap<>();
 
     private long lastActionBarTime = 0L;
     private boolean isHandlingTeamDeath = false;
@@ -210,6 +212,7 @@ public class SharedGameListener implements Listener {
 
         try {
             if (plugin.getConfigManager().isRespawnSpectator()) {
+                pendingSpectatorDeathLocations.put(dyingPlayer.getUniqueId(), dyingPlayer.getLocation().clone());
                 plugin.getLanguageManager().broadcastFormatted("player-died", "{player}", dyingPlayer.getName());
 
                 for (Player p : Bukkit.getOnlinePlayers()) {
@@ -527,7 +530,19 @@ public class SharedGameListener implements Listener {
         // Jeśli gracz odradza się w ignorowanym świecie (np. Limbo w WorldReset), nie zmieniamy go w Spectatora!
         if (plugin.getCompatibilityManager().isPlayerInIgnoredWorld(player)
                 || (event.getRespawnLocation().getWorld() != null && plugin.getCompatibilityManager().isIgnoredWorld(event.getRespawnLocation().getWorld()))) {
+            pendingSpectatorDeathLocations.remove(player.getUniqueId());
             return;
+        }
+
+        Location deathLoc = pendingSpectatorDeathLocations.remove(player.getUniqueId());
+        if (deathLoc != null && plugin.getConfigManager().isRespawnSpectator()) {
+            if (deathLoc.getWorld() != null) {
+                double minHeight = deathLoc.getWorld().getMinHeight();
+                if (deathLoc.getY() < minHeight) {
+                    deathLoc.setY(minHeight + 2);
+                }
+                event.setRespawnLocation(deathLoc);
+            }
         }
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
@@ -539,6 +554,11 @@ public class SharedGameListener implements Listener {
 
             if (plugin.getConfigManager().isRespawnSpectator()) {
                 player.setGameMode(GameMode.SPECTATOR);
+                if (deathLoc != null && deathLoc.getWorld() != null) {
+                    if (!deathLoc.getWorld().equals(player.getWorld()) || player.getLocation().distanceSquared(deathLoc) > 4.0) {
+                        player.teleport(deathLoc);
+                    }
+                }
             } else {
                 if (plugin.getConfigManager().isEnabledHealth()) player.setHealth(maxHp);
                 if (plugin.getConfigManager().isEnabledFood()) {
