@@ -1,5 +1,5 @@
 name: SharedHealthAndHunger
-version: "1.4"
+version: "1.5"
 website: https://modrinth.com/plugin/sharedhealthandhunger
 main: org.example.sharedhealthandhunger.Main
 api-version: "1.21"
