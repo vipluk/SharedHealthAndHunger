@@ -1,9 +1,9 @@
-# --- Konfiguracja SharedHealthAndHunger v1.5 ---
-# --- SharedHealthAndHunger v1.5 Configuration ---
+# --- Konfiguracja SharedHealthAndHunger v1.6 ---
+# --- SharedHealthAndHunger v1.6 Configuration ---
 
 # Wybierz język wiadomości w grze.
 # Select language for in-game messages.
-# Dostępne / Available: en, pl
+# Dostępne / Available: en, de, pl
 language: en
 
 # Czy życie ma być synchronizowane między graczami?

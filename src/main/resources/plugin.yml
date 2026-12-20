@@ -1,10 +1,10 @@
 name: SharedHealthAndHunger
-version: "1.5"
+version: "1.6"
 website: https://modrinth.com/plugin/sharedhealthandhunger
 main: org.example.sharedhealthandhunger.Main
 api-version: "1.21"
 author: vipluk
-description: Zaawansowany plugin synchronizujący życie, głód i efekty mikstur z pełnym wsparciem WorldReset, Geyser Crossplay oraz wersji 1.21 - 26.2.
+description: Zaawansowany plugin synchronizujący życie, głód i efekty mikstur z pełnym wsparciem WorldReset, Geyser Crossplay oraz wersji 1.21 - 26.4.1.
 softdepend: [WorldReset, floodgate, Geyser-Spigot]
 
 commands:
@@ -13,15 +13,20 @@ commands:
     aliases: [sh]
     usage: |
       §cPoprawne użycie:
+      §6/sh help [komenda] §7- Wyświetla pomoc
       §6/sh respawn §7- Resetuje grę i leczy graczy
       §6/sh reload §7- Przeładowuje konfigurację i pliki językowe
       §6/sh sync §7- Wymusza synchronizację zdrowia i głodu
-      §6/sh language <en|pl>
+      §6/sh language [en|de|pl] §7- Zmienia Twój język (alias: /sh lang)
+      §6/sh languageall [en|de|pl] §7- Zmienia domyślny język serwera
       §6/sh toggle <health|food|effects|actionbar|attackerfeeldamage|respawn>
       §6/sh set <maxhealth|hungermult> <wartość>
 
 permissions:
   # --- Główne ---
+  sharedhealth.help:
+    description: Pozwala wyświetlać pomoc
+    default: true
   sharedhealth.respawn:
     description: Pozwala resetować grę
     default: op
@@ -32,7 +37,10 @@ permissions:
     description: Pozwala wymusić ponowną synchronizację statystyk
     default: op
   sharedhealth.language:
-    description: Pozwala zmieniać język
+    description: Pozwala zmieniać swój język komunikatów
+    default: true
+  sharedhealth.language.all:
+    description: Pozwala zmieniać domyślny język serwera
     default: op
 
   # --- Toggle (Szczegółowe) ---
@@ -88,9 +96,11 @@ permissions:
     description: Nadaje pełną kontrolę nad pluginem
     default: op
     children:
+      sharedhealth.help: true
       sharedhealth.respawn: true
       sharedhealth.reload: true
       sharedhealth.sync: true
       sharedhealth.language: true
+      sharedhealth.language.all: true
       sharedhealth.toggle.*: true
       sharedhealth.set.*: true

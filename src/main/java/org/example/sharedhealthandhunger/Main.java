@@ -6,16 +6,18 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.util.Vector;
 
+import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Główna klasa pluginu SharedHealthAndHunger v1.5.
+ * Główna klasa pluginu SharedHealthAndHunger v1.6.
  * Zunifikowana architektura o wysokiej wydajności, w 100% kompatybilna z
- * WorldReset, Geyser Crossplay oraz wersjami Minecraft 1.21 - 26.2.
+ * WorldReset, Geyser Crossplay oraz wersjami Minecraft 1.21 - 26.4.1.
  */
 public class Main extends JavaPlugin {
 
@@ -61,7 +63,7 @@ public class Main extends JavaPlugin {
         int bStatsPluginId = 33872;
         new org.bstats.bukkit.Metrics(this, bStatsPluginId);
 
-        getLogger().info("SharedHealthAndHunger v1.5 enabled (Unified Architecture, WorldReset & Geyser ready).");
+        getLogger().info("SharedHealthAndHunger v" + getPluginMeta().getVersion() + " enabled (Unified Architecture, WorldReset & Geyser ready).");
     }
 
     @Override
@@ -71,13 +73,19 @@ public class Main extends JavaPlugin {
         }
         if (hungerTask != null) {
             hungerTask.cancel();
+            hungerTask.clearAll();
         }
+        if (gameListener != null) {
+            gameListener.clearAllSuppression();
+        }
+        HandlerList.unregisterAll(this);
         getLogger().info("SharedHealthAndHunger disabled.");
     }
 
     public void reloadPlugin() {
         configManager.loadConfigValues();
         languageManager.loadLanguage();
+        languageManager.loadUserData();
         compatibilityManager.updateIgnoredWorlds(configManager.getIgnoredWorlds());
         applyMaxValuesToOnlinePlayers();
     }
@@ -160,7 +168,7 @@ public class Main extends JavaPlugin {
 
                 p.setHealth(finalMin);
             }
-            languageManager.broadcastFormatted("sync-health", "{value}", String.format("%.1f", finalMin));
+            languageManager.broadcastFormatted("sync-health", "{value}", String.format(Locale.US, "%.1f", finalMin));
         }
     }
 

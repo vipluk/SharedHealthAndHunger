@@ -10,6 +10,11 @@ import java.util.List;
  */
 public class ConfigManager {
 
+    public static final double MIN_MAX_HEALTH = 1.0;
+    public static final double MAX_MAX_HEALTH = 1024.0;
+    public static final double MIN_HUNGER_MULT = 0.0;
+    public static final double MAX_HUNGER_MULT = 100.0;
+
     private final Main plugin;
 
     private boolean enabledHealth;
@@ -73,9 +78,11 @@ public class ConfigManager {
         enabledActionBar = cfg.getBoolean("enabled-actionbar", true);
         ignoreAttacker = cfg.getBoolean("ignore-attacker", false);
         cooldownMs = cfg.getLong("cooldown-ms", 100L);
-        maxHealth = Math.max(1.0, Math.min(1024.0, cfg.getDouble("max-health", 20.0)));
+        double rawMaxHealth = cfg.getDouble("max-health", 20.0);
+        maxHealth = clamp(Double.isFinite(rawMaxHealth) ? rawMaxHealth : 20.0, MIN_MAX_HEALTH, MAX_MAX_HEALTH);
         respawnSpectator = cfg.getBoolean("respawn-spectator", true);
-        hungerLossMultiplier = cfg.getDouble("hunger-loss-multiplier", 1.0);
+        double rawHungerMult = cfg.getDouble("hunger-loss-multiplier", 1.0);
+        hungerLossMultiplier = clamp(Double.isFinite(rawHungerMult) ? rawHungerMult : 1.0, MIN_HUNGER_MULT, MAX_HUNGER_MULT);
 
         worldresetCompatibility = cfg.getBoolean("worldreset-compatibility", true);
         ignoredWorlds = cfg.getStringList("ignored-worlds");
@@ -130,7 +137,7 @@ public class ConfigManager {
 
     public double getMaxHealth() { return maxHealth; }
     public void setMaxHealth(double maxHealth) {
-        this.maxHealth = Math.max(1.0, Math.min(1024.0, maxHealth));
+        this.maxHealth = clamp(Double.isFinite(maxHealth) ? maxHealth : 20.0, MIN_MAX_HEALTH, MAX_MAX_HEALTH);
         plugin.getConfig().set("max-health", this.maxHealth);
         plugin.saveConfig();
     }
@@ -144,9 +151,13 @@ public class ConfigManager {
 
     public double getHungerLossMultiplier() { return hungerLossMultiplier; }
     public void setHungerLossMultiplier(double hungerLossMultiplier) {
-        this.hungerLossMultiplier = hungerLossMultiplier;
-        plugin.getConfig().set("hunger-loss-multiplier", hungerLossMultiplier);
+        this.hungerLossMultiplier = clamp(Double.isFinite(hungerLossMultiplier) ? hungerLossMultiplier : 1.0, MIN_HUNGER_MULT, MAX_HUNGER_MULT);
+        plugin.getConfig().set("hunger-loss-multiplier", this.hungerLossMultiplier);
         plugin.saveConfig();
+    }
+
+    private double clamp(double value, double min, double max) {
+        return Math.max(min, Math.min(max, value));
     }
 
     public boolean isWorldresetCompatibility() { return worldresetCompatibility; }

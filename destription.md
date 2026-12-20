@@ -1,58 +1,55 @@
 ❤️ **If you enjoy this plugin, please consider leaving a like! It means a lot for me.** ❤️
 
-> **⚠️ Compatibility Note:** This plugin is built for **Minecraft 1.21 - 26.2** (Paper, Purpur, Spigot). Tested and fully compatible with **[WorldReset](https://modrinth.com/plugin/worldreset)** and **[Geyser Crossplay](https://modrinth.com/plugin/geyser)**.
+Supports **Minecraft 1.21 – 26.4.1** (Paper, Purpur). Tested with [WorldReset](https://modrinth.com/plugin/worldreset) and [Geyser](https://modrinth.com/plugin/geyser).  
+Bug reports / suggestions: [Discord](https://discord.gg/A7WVnYj3BP)
 
-If you want to report a bug or suggest a new plugin, join my [Discord server](https://discord.gg/A7WVnYj3BP).
+# SharedHealthAndHunger
 
-# ❤️ SharedHealthAndHunger
+A plugin for the shared-life challenge. All players share one health bar, hunger bar, and potion effects. When one player takes damage, eats, or drinks a potion, it applies to everyone.
 
-**Take on the challenge with your friends! Can you survive while sharing a single life bar?**
+## Features
 
-SharedHealthAndHunger is a plugin designed for the “Shared Life” challenge. The concept is simple: all players on the server share health, hunger, and potion effects. If one player takes damage, everyone feels it!
+**Shared gameplay**
+* Shared health, hunger, saturation, and potion effects (including drinking milk).
+* Totem of Undying support for both main hand and off-hand.
+* Hurt feedback (camera tilt and red flash) without damaging armor durability or breaking invulnerability frames.
+* Periodic damage and regeneration throttling so Poison, Wither, fire, drowning, starvation, and saturation don't stack per player.
+* Two death modes: Spectator (Game Over) or simultaneous team death. In Spectator mode, respawning puts you back at your death spot instead of bed/spawn, with void clamping in The End and below bedrock.
 
-### ✨ Key Features
+**Compatibility & extras**
+* WorldReset integration: ignores the `limbo` world (or any world listed in `ignored-worlds`) and handles resets cleanly.
+* Geyser / Bedrock crossplay: optional heart bar scaling (`geyser-health-scale`) when max health is higher than 20 HP.
+* Configurable hunger loss multiplier that follows vanilla exhaustion cycles.
+* Action Bar damage notifications showing who took damage and how much.
+* English, German, and Polish translations (per-player or global).
+* Anonymous server metrics via [bStats](https://bstats.org) and [FastStats](https://faststats.dev).
 
-* **❤️ Shared Health:** When one player takes damage, everyone loses HP. Every hit and tick of damage is synchronized with zero dropped hits.
-* **🍗 Shared Hunger & Saturation:** Sprinting and eating affect the entire team's hunger and saturation bar without desync.
-* **🧪 Shared Effects:** Did someone drink a Speed potion, get poisoned, or drink milk? Everyone gets the exact same effect!
-* **🛡️ Totem of Undying Support:** Totems held in hand or off-hand now trigger properly! Saves the player and restores team health and absorption hearts instead of ending the game prematurely.
-* **💥 Pain Feedback (No Armor Damage):** Teammates receive visual hurt effects (red flash and camera tilt) without degrading armor durability or causing rubberbanding!
-* **💀 Spectator / Death Modes:** Switch between Game Over (Spectator mode) or simultaneous team elimination upon death.
-* **📊 Modern Action Bar:** Real-time action bar notifications showing who took damage and current team health across both Java and Bedrock editions.
-* **⚡ Metabolism Control:** Configurable hunger loss multiplier that works cleanly with vanilla exhaustion cycles.
-* **🌍 Multi-Language:** Full support for **English** and **Polish** (`/sh language en/pl`).
-* **📈 Server Metrics (bStats & FastStats):** Integrated anonymous server statistics via [bStats.org](https://bstats.org) and [FastStats.dev](https://faststats.dev) to compare telemetry accuracy and monitor active versions.
+## Commands & Permissions
 
----
-
-### 📜 Commands and Permissions
-
-Main command: `/sharedhealth` or `/sh`
+Main command: `/sharedhealth` (alias: `/sh`)
 
 | Command | Description | Permission |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | `/sh respawn` | Resets the game, heals players, clears effects, and teleports to spawn. | `sharedhealth.respawn` |
-| `/sh reload` | Reloads configuration (`config.yml`) and language files. | `sharedhealth.reload` |
-| `/sh sync` | Forces immediate team health and food synchronization. | `sharedhealth.sync` |
-| `/sh language <en/pl>` | Changes the plugin language (English / Polish). | `sharedhealth.language` |
-| `/sh set maxhealth <value>` | Sets the maximum health (e.g., 40.0 = 20 hearts). | `sharedhealth.set.maxhealth` |
-| `/sh set hungermult <value>` | Sets the hunger loss multiplier (e.g., 2.0 = 2x faster). | `sharedhealth.set.hungermult` |
-| **(All /sh set commands)** | **Grants access to change ALL numeric values.** | **`sharedhealth.set.*`** |
+| `/sh reload` | Reloads `config.yml`, language files, and saved player languages. | `sharedhealth.reload` |
+| `/sh sync` | Forces full team health and food synchronization. | `sharedhealth.sync` |
+| `/sh language [en/de/pl]` | Changes or cycles your personal language (English / German / Polish). Alias: `/sh lang`. | — |
+| `/sh languageall [en/de/pl]` | Changes or cycles the default server language in `config.yml`. Alias: `/sh langall`. | `sharedhealth.language.all` |
+| `/sh set maxhealth <value>` | Sets maximum team health (`1.0` to `1024.0`, e.g. `40.0` = 20 hearts). | `sharedhealth.set.maxhealth` |
+| `/sh set hungermult <value>` | Sets the hunger loss multiplier (`0.0` to `100.0`, e.g. `2.0` = 2x faster). | `sharedhealth.set.hungermult` |
 | `/sh toggle health` | Toggles health synchronization. | `sharedhealth.toggle.health` |
 | `/sh toggle food` | Toggles hunger synchronization. | `sharedhealth.toggle.food` |
 | `/sh toggle effects` | Toggles potion effect synchronization. | `sharedhealth.toggle.effects` |
-| `/sh toggle actionbar` | Toggles action bar notifications. | `sharedhealth.toggle.actionbar` |
-| `/sh toggle attackerfeeldamage` | Should the attacker feel pain when hitting others? | `sharedhealth.toggle.attackerfeeldamage` |
-| `/sh toggle respawn` | Toggle Spectator mode upon death. | `sharedhealth.toggle.respawn` |
-| **(All /sh toggle commands)** | **Grants access to toggle ALL options.** | **`sharedhealth.toggle.*`** |
+| `/sh toggle actionbar` | Toggles Action Bar notifications. | `sharedhealth.toggle.actionbar` |
+| `/sh toggle attackerfeeldamage` | Toggles whether the attacker takes shared damage when hitting others. | `sharedhealth.toggle.attackerfeeldamage` |
+| `/sh toggle respawn` | Toggles Spectator mode on death. | `sharedhealth.toggle.respawn` |
+| `/sh help [command]` | Shows help menu or detailed usage for a specific command. Alias: `/sh ?`. | — |
 
-**Wildcard Permission (Full Admin):** `sharedhealth.*`
+Wildcards: `sharedhealth.toggle.*`, `sharedhealth.set.*`. Use `sharedhealth.*` for everything.
 
----
+## Installation
 
-### 🚀 Installation
-
-1. Download the `.jar` file (`SharedHealthAndHunger-1.5.jar`).
-2. Place it in the `/plugins/` folder of your server (Spigot/Paper/Purpur **1.21 - 26.2**).
+1. Download `SharedHealthAndHunger-1.6.jar`.
+2. Put it in your `/plugins/` folder (Paper or Purpur 1.21+).
 3. Restart the server.
-4. Done! The `config.yml` and language files will generate automatically.
+4. `config.yml` and language files (`messages_en.yml`, `messages_de.yml`, `messages_pl.yml`) are created automatically.
