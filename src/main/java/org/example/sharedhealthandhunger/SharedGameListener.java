@@ -25,6 +25,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -283,18 +284,19 @@ public class SharedGameListener implements Listener {
     }
 
     private void sendSharedActionBar(Player victim, double damage, double currentHp) {
-        String damageStr = String.format("%.1f", damage);
-        String currentHpStr = String.format("%.1f", currentHp);
-        String maxHpStr = String.format("%.0f", plugin.getConfigManager().getMaxHealth());
+        String damageStr = String.format(Locale.US, "%.1f", damage);
+        String currentHpStr = String.format(Locale.US, "%.1f", currentHp);
+        String maxHpStr = String.format(Locale.US, "%.0f", plugin.getConfigManager().getMaxHealth());
 
-        String msg = plugin.getLanguageManager().getRawMsg("actionbar-damage")
-                .replace("{player}", victim.getName())
-                .replace("{damage}", damageStr)
-                .replace("{health}", currentHpStr)
-                .replace("{max_health}", maxHpStr);
-
+        LanguageManager lm = plugin.getLanguageManager();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (plugin.getCompatibilityManager().isPlayerInIgnoredWorld(p)) continue;
+            String lang = lm.getPlayerLang(p);
+            String msg = lm.getRawTemplate(lang, "actionbar-damage")
+                    .replace("{player}", victim.getName())
+                    .replace("{damage}", damageStr)
+                    .replace("{health}", currentHpStr)
+                    .replace("{max_health}", maxHpStr);
             plugin.getCompatibilityManager().sendActionBar(p, msg);
         }
     }
@@ -422,7 +424,7 @@ public class SharedGameListener implements Listener {
 
         if (shouldNewPlayerBeSpectator(player)) {
             player.setGameMode(GameMode.SPECTATOR);
-            player.sendMessage(plugin.getLanguageManager().getComponent("spectator-join"));
+            plugin.getLanguageManager().sendMessage(player, "spectator-join");
             return;
         }
 
